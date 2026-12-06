@@ -92,8 +92,11 @@ export const WEBHOOK_DELIVERY_CONCURRENCY_PER_ENDPOINT = 1;
  */
 export const WEBHOOK_DELIVERY_CONCURRENCY_CEILING_CLOUD = 2;
 
-/** Deliveries in flight on a self-hosted instance. */
-export const WEBHOOK_DELIVERY_CONCURRENCY_CEILING_SELF_HOSTED = 20;
+/**
+ * Deliveries in flight on a self-hosted instance. At most 5, the Inngest Cloud
+ * Free plan's limit: a higher value makes Inngest refuse to sync the app.
+ */
+export const WEBHOOK_DELIVERY_CONCURRENCY_CEILING_SELF_HOSTED = 5;
 
 /**
  * How long Deliveries, their Attempts and their Webhook events are kept, from
