@@ -19,11 +19,15 @@ import { Label } from "@workspace/ui/components/label";
 import { Check, Copy, Plus } from "lucide-react";
 import * as React from "react";
 import { toast } from "sonner";
+import type { CreateAgentTokenInput } from "../../_services/create-agent-token.schema";
 
 const AVAILABLE_SCOPES = [
   { value: "feedbacks:read", label: "Read feedbacks" },
   { value: "feedbacks:update_status", label: "Update feedback status" },
   { value: "feedbacks:create", label: "Create feedbacks" },
+  { value: "projects:read", label: "Read projects" },
+  { value: "projects:create", label: "Create projects" },
+  { value: "reviewers:create", label: "Create reviewers" },
 ] as const;
 
 export function CreateAgentTokenDialog() {
@@ -56,11 +60,7 @@ export function CreateAgentTokenDialog() {
     createToken.mutate({
       organizationId: activeOrg.id,
       name: name.trim(),
-      scopes: scopes as (
-        | "feedbacks:read"
-        | "feedbacks:update_status"
-        | "feedbacks:create"
-      )[],
+      scopes: scopes as CreateAgentTokenInput["scopes"],
     });
   };
 

@@ -43,6 +43,12 @@ function formatScopes(scopes: string[]): string {
           return "Update status";
         case "feedbacks:create":
           return "Create";
+        case "projects:read":
+          return "Read projects";
+        case "projects:create":
+          return "Create projects";
+        case "reviewers:create":
+          return "Create reviewers";
         default:
           return s;
       }
