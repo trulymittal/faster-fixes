@@ -1,5 +1,4 @@
-import { generateApiKey } from "@/app/_domains/project/_helpers/generate-api-key";
-import { generatePublicId } from "@/app/_domains/project/_helpers/generate-public-id";
+import { addProject } from "@/app/_domains/project/_services/add-project";
 import { ForbiddenError } from "@/server/errors/domain-errors";
 import { prisma } from "@workspace/db";
 
@@ -31,26 +30,12 @@ export async function createProject(
     throw new ForbiddenError("You do not have permission to create a project.");
   }
 
-  const { raw, hash, lastFour } = generateApiKey();
-
-  const project = await db.project.create({
-    data: {
-      name,
-      domain,
-      publicId: generatePublicId(),
-      apiKeyHash: hash,
-      apiKeyLastFour: lastFour,
-      organizationId,
-      widgetConfig: {
-        create: {},
-      },
-    },
-  });
+  const project = await addProject({ organizationId, name, domain }, db);
 
   return {
     id: project.id,
     name: project.name,
     publicId: project.publicId,
-    rawApiKey: raw,
+    rawApiKey: project.rawApiKey,
   };
 }
