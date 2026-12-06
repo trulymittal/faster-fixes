@@ -693,14 +693,80 @@ Each item:
 
 ---
 
+## List projects
+
+```
+GET /projects
+```
+
+Lists the Projects of the token's Organization, newest first.
+
+### Response
+
+```json
+{
+  "projects": [
+    {
+      "publicId": "proj_xxx",
+      "name": "Acme website",
+      "domain": "acme.com",
+      "createdAt": "2025-01-15T10:30:00Z"
+    }
+  ]
+}
+```
+
+---
+
+## Create a project
+
+```
+POST /projects
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "name": "Acme website",
+  "domain": "https://www.acme.com"
+}
+```
+
+### Parameters
+
+| Field    | Type     | Required | Description                                                                 |
+| -------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `name`   | `string` | Yes      | Project name                                                                |
+| `domain` | `string` | Yes      | Domain or URL of the site. Reduced to a bare hostname, as in the dashboard. |
+
+### Response
+
+`201 Created`
+
+```json
+{
+  "project": {
+    "publicId": "proj_xxx",
+    "name": "Acme website",
+    "domain": "acme.com"
+  }
+}
+```
+
+Use `publicId` as the widget's `projectId`. The Project counts toward the plan's project limit: over it, the API returns `403` with code `RESOURCE_LIMIT_EXCEEDED` and the `current` and `limit` counts.
+
+---
+
 ## Rate limits
 
 Limits are per hour and per Organization, shared by all its API tokens.
 
-| Operation                                         | Free  | Pro and Agency |
-| ------------------------------------------------- | ----- | -------------- |
-| Read: list feedbacks, get a feedback, list videos | 1,000 | 5,000          |
-| Write: update feedback status, create feedbacks   | 120   | 1,000          |
+| Operation                                                        | Free  | Pro and Agency |
+| ---------------------------------------------------------------- | ----- | -------------- |
+| Read: list feedbacks, get a feedback, list videos, list projects | 1,000 | 5,000          |
+| Write: update feedback status, create feedbacks, create projects | 120   | 1,000          |
 
 Over the limit, the API returns `429` with a `Retry-After` header. A self-hosted instance has no rate limit.
 
@@ -713,3 +779,5 @@ Over the limit, the API returns `429` with a `Retry-After` header. A self-hosted
 | `GET /videos`                | `feedbacks:read`          |
 | `POST /feedbacks/:id/status` | `feedbacks:update_status` |
 | `POST /feedbacks`            | `feedbacks:create`        |
+| `GET /projects`              | `projects:read`           |
+| `POST /projects`             | `projects:create`         |

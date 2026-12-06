@@ -25,6 +25,14 @@ export const ALL_AGENT_SCOPES = [
   "feedbacks:update_status",
 ];
 
+/** Every feedback scope plus the project and reviewer ones. */
+export const ADMIN_AGENT_SCOPES = [
+  ...ALL_AGENT_SCOPES,
+  "projects:read",
+  "projects:create",
+  "reviewers:create",
+];
+
 const TOKEN_HASH = crypto
   .createHash("sha256")
   .update(AGENT_TOKEN)
@@ -56,6 +64,7 @@ export const agentApiPrisma = {
     update: vi.fn(),
     updateManyAndReturn: vi.fn(),
   },
+  project: { findMany: vi.fn(), findUnique: vi.fn(), create: vi.fn() },
   reviewer: { findFirst: vi.fn(), create: vi.fn(), update: vi.fn() },
   video: { findFirst: vi.fn(), findMany: vi.fn() },
   $queryRaw: vi.fn(),
