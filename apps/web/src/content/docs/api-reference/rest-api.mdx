@@ -759,25 +759,60 @@ Use `publicId` as the widget's `projectId`. The Project counts toward the plan's
 
 ---
 
+## Create a reviewer
+
+```
+POST /projects/:publicId/reviewers
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "name": "Marie"
+}
+```
+
+### Response
+
+`201 Created`
+
+```json
+{
+  "reviewer": {
+    "id": "uuid",
+    "name": "Marie",
+    "token": "8f3c...",
+    "shareUrl": "https://acme.com?ff_token=8f3c..."
+  }
+}
+```
+
+The token is returned only once: store the link or send it to the Reviewer. Opening it turns the widget on for them. A `publicId` that is not one of the Organization's Projects returns `404`.
+
+---
+
 ## Rate limits
 
 Limits are per hour and per Organization, shared by all its API tokens.
 
-| Operation                                                        | Free  | Pro and Agency |
-| ---------------------------------------------------------------- | ----- | -------------- |
-| Read: list feedbacks, get a feedback, list videos, list projects | 1,000 | 5,000          |
-| Write: update feedback status, create feedbacks, create projects | 120   | 1,000          |
+| Operation                                                                          | Free  | Pro and Agency |
+| ---------------------------------------------------------------------------------- | ----- | -------------- |
+| Read: list feedbacks, get a feedback, list videos, list projects                   | 1,000 | 5,000          |
+| Write: update feedback status, create feedbacks, create projects, create reviewers | 120   | 1,000          |
 
 Over the limit, the API returns `429` with a `Retry-After` header. A self-hosted instance has no rate limit.
 
 ## Required scopes
 
-| Endpoint                     | Scope                     |
-| ---------------------------- | ------------------------- |
-| `GET /feedbacks`             | `feedbacks:read`          |
-| `GET /feedbacks/:id`         | `feedbacks:read`          |
-| `GET /videos`                | `feedbacks:read`          |
-| `POST /feedbacks/:id/status` | `feedbacks:update_status` |
-| `POST /feedbacks`            | `feedbacks:create`        |
-| `GET /projects`              | `projects:read`           |
-| `POST /projects`             | `projects:create`         |
+| Endpoint                             | Scope                     |
+| ------------------------------------ | ------------------------- |
+| `GET /feedbacks`                     | `feedbacks:read`          |
+| `GET /feedbacks/:id`                 | `feedbacks:read`          |
+| `GET /videos`                        | `feedbacks:read`          |
+| `POST /feedbacks/:id/status`         | `feedbacks:update_status` |
+| `POST /feedbacks`                    | `feedbacks:create`        |
+| `GET /projects`                      | `projects:read`           |
+| `POST /projects`                     | `projects:create`         |
+| `POST /projects/:publicId/reviewers` | `reviewers:create`        |

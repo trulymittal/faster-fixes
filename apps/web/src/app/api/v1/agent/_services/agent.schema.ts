@@ -1,5 +1,6 @@
 import { FeedbackStatusEnum } from "@/app/_domains/feedback";
 import { CreateProjectSchema } from "@/app/(authenticated)/_services/create-project.schema";
+import { CreateReviewerSchema } from "@/app/(authenticated)/(project)/reviewers/_services/create-reviewer.schema";
 import { z } from "zod";
 
 export const ListFeedbacksQuerySchema = z.object({
@@ -70,3 +71,11 @@ export type CreateFeedbacksInput = z.infer<typeof CreateFeedbacksSchema>;
 export const CreateAgentProjectSchema = CreateProjectSchema;
 
 export type CreateAgentProjectInput = z.infer<typeof CreateAgentProjectSchema>;
+
+export const CreateAgentReviewerSchema = z.object({
+  name: CreateReviewerSchema.shape.name,
+});
+
+export type CreateAgentReviewerInput = z.infer<
+  typeof CreateAgentReviewerSchema
+>;
